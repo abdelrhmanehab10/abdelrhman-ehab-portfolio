@@ -6,13 +6,13 @@ import { test } from "node:test";
 import { graphNodes, graphEdges, graphGroups, profileDetails, profileSourceHash } from "../src/constant/graph.js";
 import { projectNotices } from "../src/constant/index.js";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const ids = graphNodes.map(({ id }) => id);
 
-test("52 nodes and 104 edges with unique, connected endpoints", () => {
+test("53 nodes and 105 edges with unique, connected endpoints", () => {
   assert.match(profileSourceHash, /^[0-9a-f]{64}$/);
-  assert.equal(ids.length, 52);
-  assert.equal(graphEdges.length, 104);
+  assert.equal(ids.length, 53);
+  assert.equal(graphEdges.length, 105);
   assert.equal(new Set(ids).size, ids.length);
   const degrees = new Map(ids.map((id) => [id, 0]));
   for (const { source, target, type } of graphEdges) {
@@ -112,8 +112,11 @@ test('HTML generation follows changed profile contact and identity', () => {
 test('the page is only the graph view and its index keeps every Connect action', () => {
   assert.ok(graphNodes.every(node => !('sectionId' in node)), 'no node links to a removed page section');
   const index = html.match(/<!-- graph-index:start -->([\s\S]*?)<!-- graph-index:end -->/)[1];
-  for (const node of graphNodes.filter(n => n.href)) {
-    assert.ok(index.includes(`href="${node.href}"`), `${node.id} link is reachable without JavaScript`);
+  for (const node of graphNodes) {
+    const links = node.links?.length ? node.links : node.href ? [{ href: node.href }] : [];
+    for (const link of links) {
+      assert.ok(index.includes(`href="${link.href}"`), `${node.id} link is reachable without JavaScript`);
+    }
   }
   assert.match(index, /href="\.\/assets\/abdelrhmanehab_resume\.pdf" download>/);
   for (const [id, notice] of Object.entries(projectNotices)) {

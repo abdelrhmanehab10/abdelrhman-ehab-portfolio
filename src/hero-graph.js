@@ -14,10 +14,15 @@ const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => (
 // Shared with the generated index: external links open a new tab, bundled files
 // such as the resume download, and any other scheme is never rendered.
 export function nodeLinkHTML(node, className) {
-  if (!node.href || !/^(https?:\/\/|mailto:|\.\/assets\/)/.test(node.href)) return "";
-  const attributes = /^https?:/.test(node.href) ? ' target="_blank" rel="noopener noreferrer"'
-    : node.href.startsWith("./assets/") ? " download" : "";
-  return `<a class="${className}" href="${escapeHTML(node.href)}"${attributes}>${escapeHTML(node.linkLabel || "Open link")}</a>`;
+  const links = node.links?.length ? node.links : node.href ? [{ href: node.href, label: node.linkLabel }] : [];
+  return links
+    .filter(({ href }) => /^(https?:\/\/|mailto:|\.\/assets\/)/.test(href))
+    .map(({ href, label }) => {
+      const attributes = /^https?:/.test(href) ? ' target="_blank" rel="noopener noreferrer"'
+        : href.startsWith("./assets/") ? " download" : "";
+      return `<a class="${className}" href="${escapeHTML(href)}"${attributes}>${escapeHTML(label || "Open link")}</a>`;
+    })
+    .join("");
 }
 
 // The details panel is a callout card: its group label names one node, not the section.

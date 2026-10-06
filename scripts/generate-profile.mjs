@@ -74,7 +74,8 @@ const projectHeading = (prefix) => {
   return matches[0];
 };
 const projectMap = new Map([
-  ['proj-clinic-flow', get('Clinic Flow')], ['proj-bleu-blog', projectHeading('BLEU Community Blog (')],
+  ['proj-clinic-flow', get('Clinic Flow')], ['proj-cinemotion', get('Cinemotion')],
+  ['proj-bleu-blog', projectHeading('BLEU Community Blog (')],
   ['proj-gas-reg', projectHeading('Project: GAS-REG Portal')],
   ['proj-competition-admin', get('Project: Competition Management Admin')],
   ['proj-akhbar-admin', get('Project: Akhbar AlKhaleej Admin FE')],
@@ -102,7 +103,7 @@ for (const [id, [role, identity, name]] of inlineProjects) {
   const text = onlyBullet(bullets(roleMap.get(role)), b => identity.test(b), id);
   projectMap.set(id, { title: name, lines: [`- ${text}`] });
 }
-if (projectMap.size !== 16 || [...projectMap.values()].some(b => !b)) throw new Error('Project headings changed; review mapping');
+if (projectMap.size !== 17 || [...projectMap.values()].some(b => !b)) throw new Error('Project headings changed; review mapping');
 if (Object.keys(projectTags).some(id => !projectMap.has(id))) throw new Error('Project tag source has an unknown project ID');
 const skillBlocks = {
   'skill-frameworks': 'Programming & Frameworks', 'skill-ecommerce': 'E-commerce & CMS',

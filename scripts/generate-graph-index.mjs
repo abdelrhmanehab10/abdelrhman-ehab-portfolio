@@ -7,7 +7,7 @@ import { nodeLinkHTML } from "../src/hero-graph.js";
 
 const nodesById = new Map(graphNodes.map((node) => [node.id, node]));
 const ids = new Set(nodesById.keys());
-if (ids.size !== graphNodes.length || graphNodes.length !== 52 || graphEdges.length !== 104 ||
+if (ids.size !== graphNodes.length || graphNodes.length !== 53 || graphEdges.length !== 105 ||
     graphEdges.some(({ source, target }) => !ids.has(source) || !ids.has(target))) {
   throw new Error("Graph IDs, endpoints or expected node/edge counts are invalid");
 }

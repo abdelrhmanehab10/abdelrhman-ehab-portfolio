@@ -366,6 +366,9 @@ test("Connect and project details keep their actions, technologies and source no
   open("proj-qr-verify");
   assert.match(panel.innerHTML, /Client-owned product; source code is private\./);
   assert.match(panel.innerHTML, /<span>MongoDB \(Mongoose\)<\/span>/);
+  open("proj-cinemotion");
+  assert.match(panel.innerHTML, /href="https:\/\/movies-tv-app-with-ai\.vercel\.app"/);
+  assert.match(panel.innerHTML, /href="https:\/\/github\.com\/abdelrhmanehab10\/movies-tv-app-with-ai"/);
   open("proj-bleu-blog");
   assert.match(panel.innerHTML, /<span>Eleventy<\/span>/);
   assert.doesNotMatch(panel.innerHTML, /Client-owned product|See in/);

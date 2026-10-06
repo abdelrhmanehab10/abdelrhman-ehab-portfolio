@@ -1,5 +1,6 @@
 {
   "proj-clinic-flow": { "source": "abdelrhmanehab10/clinic-flow (private)", "tags": ["React", "TypeScript", "TanStack Router", "Tailwind CSS", "Drizzle ORM"] },
+  "proj-cinemotion": { "source": "abdelrhmanehab10/movies-tv-app-with-ai (public)", "tags": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "Groq", "TMDB"] },
   "proj-bleu-blog": { "source": "abdelrhmanehab10/BLEU-Website (public)", "tags": ["Eleventy", "Nunjucks", "JavaScript", "Tailwind CSS"] },
   "proj-gas-reg": { "source": "SmartlyTechnologies/GasReg (private)", "tags": ["Angular", "TypeScript", "Transloco", "Tailwind CSS"] },
   "proj-competition-admin": { "source": "SmartlyTechnologies/competition-managment (private)", "tags": ["React", "TypeScript", "TanStack Router", "Tailwind CSS"] },

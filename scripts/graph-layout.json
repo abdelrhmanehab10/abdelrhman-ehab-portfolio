@@ -65,6 +65,14 @@
       "group": "project"
     },
     {
+      "id": "proj-cinemotion",
+      "group": "project",
+      "links": [
+        { "href": "https://movies-tv-app-with-ai.vercel.app", "label": "Live demo" },
+        { "href": "https://github.com/abdelrhmanehab10/movies-tv-app-with-ai", "label": "View source" }
+      ]
+    },
+    {
       "id": "proj-bleu-blog",
       "group": "project"
     },
@@ -287,6 +295,11 @@
     {
       "source": "hub-projects",
       "target": "proj-clinic-flow",
+      "type": "contains"
+    },
+    {
+      "source": "hub-projects",
+      "target": "proj-cinemotion",
       "type": "contains"
     },
     {
